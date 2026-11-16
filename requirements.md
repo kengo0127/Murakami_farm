@@ -247,9 +247,9 @@ Edge Function（サービスロール）専用のテーブル。クライアン�
 
 ## 勤怠データの日次Excelレポート（2026-09-21追加）
 
-- **背景**：その日の勤怠データを、毎日20時ごろに自動でExcel添付メールとして`mfarm@mx4.fctv.ne.jp`宛に送りたいという要望
+- **背景**：その日の勤怠データを、毎日20時ごろに自動でExcel添付メールとして`（村上農園様の受信用メール）`宛に送りたいという要望
 - **実現方法**：Supabase Edge Function（`supabase/functions/daily-attendance-report`）を pg_cron で毎日20:00 JST（11:00 UTC）に自動実行。当日分の`attendance_records`を、admin.htmlの「Excelダウンロード」機能（`exportKintaiExcel()`）と同じ形式（日別勤怠記録＋スタッフ別集計の2シート）で本物の.xlsxに変換し、Resend経由でメール添付送信する。関連migration：`migration_2026-09-21_daily_attendance_report.sql`
-- **Resendの設定は週次バックアップ（上記「通知機能」内のResend言及箇所）と共用**：`RESEND_API_KEY`・`ATTENDANCE_BACKUP_EMAIL`の2つのSecretsをそのまま再利用する。よってこの日次レポートを有効化するには、週次バックアップと同じくmfarm@mx4.fctv.ne.jp名義のResendアカウント作成・APIキー取得・Supabaseへの登録が先に必要（村上様への依頼事項）
+- **Resendの設定は週次バックアップ（上記「通知機能」内のResend言及箇所）と共用**：`RESEND_API_KEY`・`ATTENDANCE_BACKUP_EMAIL`の2つのSecretsをそのまま再利用する。よってこの日次レポートを有効化するには、週次バックアップと同じく村上農園様の受信用メール名義のResendアカウント作成・APIキー取得・Supabaseへの登録が先に必要（村上様への依頼事項）
 - **未実施**：Edge Functionのデプロイとmigrationの実行、およびResend側の準備が完了するまでは動作しない
 
 ## 保留中の機能（今後実装）
@@ -357,7 +357,7 @@ Edge Function（サービスロール）専用のテーブル。クライアン�
   - スタッフ側はA／B／Cグループでの運用をやめた（2026-10-24、お客様の指示。管理画面の担当割り当てはそのまま残す）。そのため自動ログインは、Edge Functionが返すスタッフ用アカウント一覧（名前順）の**先頭のアカウント**で行い、画面にアカウント名とログアウトボタンは出さない
   - 「今日の作業」は担当割り当てで絞り込まず、**その日の作業を全部表示**する（パスワードでログインした場合も同じ）
   - 経緯：当初は「QR直後に名前選択」→「カードを押した時にグループ選択」→ 現在の自動ログイン、と変更した
-- スタッフ用アカウントは個人ではなく`group_A/B/C@farm.com`の3つの共用アカウント。表示名を「Aグループ」等に変更（`migration_2026-10-24c_restrict_kintai_staff.sql`）
+- スタッフ用アカウントは個人ではなく`group_A/B/C@（内部ドメイン）`の3つの共用アカウント。表示名を「Aグループ」等に変更（`migration_2026-10-24c_restrict_kintai_staff.sql`）
 - **ログインの仕組み**：名前をタップすると、Edge Function `staff-qr-login` がQRの合言葉を照合し、そのスタッフ本人（`profiles.role = 'staff'`の既存アカウント）としてログインするためのワンタイムトークン（`auth.admin.generateLink`の`hashed_token`、メールは送信しない）を返す。ブラウザ側は`supabase.auth.verifyOtp`でセッションを作る。本人のアカウントでログインするため、既存のRLS・記録（完了者・報告者）はそのまま使える
   - admin・kioskのアカウントにはこの方法ではログインできない（Edge Functionで`role = 'staff'`のみ許可）
   - 本人識別は名前ボタンのみ（勤怠打刻と同じ考え方）。他人の名前も押せる点は運用で割り切る
@@ -403,7 +403,7 @@ Edge Function（サービスロール）専用のテーブル。クライアン�
   - `backup_murakami.ps1`：玉ねぎ日報の全件JSON（復元用）＋日付×出荷先の一覧CSV、勤怠の全期間CSVを保存。180日より古いファイルは削除。結果は保存先の`backup_log.txt`に記録
   - 以前の`勤怠バックアップスクリプト\backup_attendance.ps1`は、このPCでは動いていなかった（パスワード未記入・タスク未登録）。新しいスクリプトが勤怠も含めて保存する
   - **インスタ・ECを追加（2026-11-08）**：EC関係の8テーブル（melon_sheets・melon_entries・melon_order_requests・customers・ec_items・ec_item_prices・melon_price_periods・melon_product_visibility）を`インスタEC\インスタEC_全件_YYYY-MM-DD.json`（復元用、`{テーブル名: [行]}`）と`インスタEC\YYYY-MM-DD\<テーブル名>.csv`に保存。1000件を超えても取りこぼさないようページ分けで全件取得
-  - 注文・顧客・出荷シート明細は管理者しか読めない（RLS）。それまでバックアップは`kintai@farm.com`（kiosk）でログインしていたため、**管理者アカウントで「バックアップ設定.bat」を再実行する必要がある**。管理者以外でログインしている場合、インスタECは0件で保存せず「失敗」とログに残す
+  - 注文・顧客・出荷シート明細は管理者しか読めない（RLS）。それまでバックアップは`kintai@（内部ドメイン）`（kiosk）でログインしていたため、**管理者アカウントで「バックアップ設定.bat」を再実行する必要がある**。管理者以外でログインしている場合、インスタECは0件で保存せず「失敗」とログに残す
   - PC起動直後はネット未接続で失敗していた（11/2・11/8）ため、Supabaseに接続できるまで最大10分待ってから開始するようにした
   - 11/8 管理者アカウントで「バックアップ設定.bat」を再実行済み（インスタECも取得できることを確認）
   - **データベース容量のお知らせ（2026-11-08追加）**：無料プランのDB上限500MBに対し、バックアップのたびに容量をログに記録し、50%・80%・90%を初めて超えた時にこのPCのWindows通知で知らせる（どこまで通知したかは`%LOCALAPPDATA%\MurakamiFarmBackup\db_size_notified.txt`）。容量は管理者だけが呼べる関数`admin_db_size()`で取得（`migration_2026-11-08_db_size.sql`、**要実行**）。Storageは未使用のため対象外
