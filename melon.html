@@ -3,319 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>村上農園 - インスタ・EC注文管理</title>
+  <meta name="robots" content="noindex">
+  <title>村上農園 - 新しいアドレスに移動しました</title>
+  <meta http-equiv="refresh" content="3; url=https://mfarm-mm.github.io/Murakami_farm/melon.html">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Meiryo', sans-serif;
       background: #f0f7f0;
-      min-height: 100vh;
-      padding-bottom: 40px;
-    }
-
-    header {
-      background: #2e5c28;
-      color: #fff;
-      padding: 13px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .header-left { display: flex; align-items: center; gap: 10px; }
-
-    .btn-back {
-      color: #fff;
-      text-decoration: none;
-      font-size: 14px;
-      opacity: 0.85;
-    }
-
-    .header-title { font-size: 17px; font-weight: 800; }
-
-    .header-right { display: flex; align-items: center; gap: 10px; font-size: 14px; }
-
-    .btn-logout {
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.35);
-      border-radius: 8px;
-      padding: 5px 12px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .content {
-      padding: 18px 14px;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .request-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #fff;
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      text-decoration: none;
-      border-left: 4px solid #ffa726;
-    }
-
-    .request-banner-text { font-size: 14px; font-weight: 800; color: #1a3d17; }
-    .request-banner-sub { font-size: 12px; color: #888; margin-top: 2px; }
-
-    .request-banner-badge {
-      background: #ffa726;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      border-radius: 20px;
-      padding: 5px 12px;
-      white-space: nowrap;
-    }
-
-    .add-row-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .add-row-bar input[type="month"] {
-      flex: 1;
-      padding: 11px 12px;
-      border: 1.5px solid #dde8dd;
-      border-radius: 10px;
-      font-size: 15px;
-      background: #fff;
-    }
-
-    .btn-add-row {
-      background: #2e5c28;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 18px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-add-row:active { background: #1a3d17; }
-    .btn-add-row:disabled { background: #bbb; cursor: not-allowed; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background: #fff;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    thead th {
-      background: #1a3d17;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 12px 16px;
-      text-align: left;
-    }
-
-    tbody td {
-      padding: 0;
-      border-bottom: 1px solid #eef3ee;
-    }
-
-    tbody tr:last-child td { border-bottom: none; }
-
-    .month-row-btn {
-      display: block;
-      width: 100%;
-      padding: 15px 16px;
-      background: none;
-      border: none;
-      text-align: left;
-      font-size: 15px;
-      font-weight: 700;
-      color: #1a3d17;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .month-row-btn:active { background: #e8f5e9; }
-
-    .month-row-btn .arrow { float: right; color: #bbb; font-weight: 400; }
-
-    .empty-state, .loading-state {
+      color: #222;
+      margin: 0;
+      padding: 40px 16px;
       text-align: center;
-      padding: 60px 20px;
-      color: #bbb;
     }
-
-    .empty-state .icon { font-size: 52px; margin-bottom: 14px; }
-    .empty-state p { font-size: 15px; line-height: 1.7; }
+    .box {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 20px;
+      box-shadow: 0 4px 16px rgba(0, 80, 0, 0.08);
+      line-height: 1.8;
+    }
+    h1 { font-size: 20px; color: #2e5c28; margin: 0 0 12px; }
+    p { font-size: 15px; margin: 0 0 10px; }
+    .sub { font-size: 13px; color: #666; }
+    a.btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: #2e5c28;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 10px;
+    }
   </style>
 </head>
 <body>
-
-<header>
-  <div class="header-left">
-    <a class="btn-back" href="admin.html">← 戻る</a>
-    <div class="header-title">🍈 インスタ・EC注文管理</div>
+  <div class="box">
+    <h1>🌿 村上農園</h1>
+    <p>このページは新しいアドレスに移動しました。<br>自動で切り替わります。</p>
+    <p class="sub">Halaman ini telah pindah ke alamat baru.<br>ទំព័រនេះបានផ្លាស់ទីទៅអាសយដ្ឋានថ្មី។</p>
+    <a class="btn" id="go" href="https://mfarm-mm.github.io/Murakami_farm/melon.html">新しいページを開く</a>
+    <p class="sub" style="margin-top:16px">ブックマークやホーム画面のアイコンは、新しいページで登録し直してください。</p>
   </div>
-  <div class="header-right">
-    <span id="userName"></span>
-    <button class="btn-logout" onclick="logout()">ログアウト</button>
-  </div>
-</header>
-
-<div class="content">
-  <a class="request-banner" id="requestBanner" href="melon_requests.html" style="display:none">
-    <div>
-      <div class="request-banner-text">📋 お客様からの注文リクエスト</div>
-      <div class="request-banner-sub">未処理のリクエストがあります</div>
-    </div>
-    <div class="request-banner-badge" id="requestBannerBadge">0件</div>
-  </a>
-
-  <div class="add-row-bar">
-    <input type="month" id="monthInput">
-    <button type="button" class="btn-add-row" id="addRowBtn" onclick="handleAddMonth()">＋ 行を追加</button>
-  </div>
-
-  <table>
-    <thead>
-      <tr><th>対象月</th></tr>
-    </thead>
-    <tbody id="monthTbody">
-      <tr><td><div class="loading-state">読み込み中...</div></td></tr>
-    </tbody>
-  </table>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script src="js/melon-common.js"></script>
-<script>
-
-  let currentProfile = null;
-
-  function monthRowHTML(sheet) {
-    return `
-      <tr>
-        <td>
-          <button type="button" class="month-row-btn" onclick="location.href='melon_sheet.html?y=${sheet.year}&m=${sheet.month}'">
-            ${monthLabel(sheet.year, sheet.month)}
-            <span class="arrow">›</span>
-          </button>
-        </td>
-      </tr>`;
-  }
-
-  function renderMonthTable(sheets) {
-    const el = document.getElementById('monthTbody');
-    if (!sheets.length) {
-      el.innerHTML = `
-        <tr><td>
-          <div class="empty-state">
-            <div class="icon">🍈</div>
-            <p>まだ月次シートがありません<br>上の欄から対象月を選んで追加しましょう</p>
-          </div>
-        </td></tr>`;
-      return;
-    }
-    el.innerHTML = sheets.map(monthRowHTML).join('');
-  }
-
-  async function loadMonths() {
-    const { data, error } = await supabaseClient
-      .from('melon_sheets')
-      .select('id, year, month')
-      .order('year', { ascending: false })
-      .order('month', { ascending: false });
-
-    if (error) {
-      console.error(error);
-      document.getElementById('monthTbody').innerHTML = '<tr><td><div class="empty-state">読み込みに失敗しました</div></td></tr>';
-      return;
-    }
-
-    renderMonthTable(data || []);
-  }
-
-  async function handleAddMonth() {
-    const val = document.getElementById('monthInput').value; // "2026-08"
-    if (!val) { alert('対象月を選択してください。'); return; }
-    const [year, month] = val.split('-').map(Number);
-
-    const btn = document.getElementById('addRowBtn');
-    btn.disabled = true;
-    btn.textContent = '追加中...';
-
-    let sheetId = null;
-    const { data, error } = await supabaseClient
-      .from('melon_sheets')
-      .insert({ year, month, created_by: currentProfile.id })
-      .select('id')
-      .single();
-
-    if (error) {
-      if (error.code === '23505') {
-        // すでに存在する月 → その月のシートを取得して遷移
-        const { data: existing } = await supabaseClient
-          .from('melon_sheets')
-          .select('id')
-          .eq('year', year)
-          .eq('month', month)
-          .single();
-        sheetId = existing?.id;
-      } else {
-        alert('追加に失敗しました。もう一度お試しください。');
-        console.error(error);
-        btn.disabled = false;
-        btn.textContent = '＋ 行を追加';
-        return;
-      }
-    } else {
-      sheetId = data.id;
-    }
-
-    window.location.href = `melon_sheet.html?y=${year}&m=${month}`;
-  }
-
-  async function loadPendingRequestCount() {
-    const { count, error } = await supabaseClient
-      .from('melon_order_requests')
-      .select('id', { count: 'exact', head: true })
-      .eq('status', 'pending');
-
-    if (error) { console.error(error); return; }
-    if (count > 0) {
-      document.getElementById('requestBannerBadge').textContent = `${count}件`;
-      document.getElementById('requestBanner').style.display = 'flex';
-    }
-  }
-
-  (async () => {
-    currentProfile = await requireAuth('admin');
-    if (!currentProfile) return;
-
-    document.getElementById('userName').textContent = currentProfile.name;
-    await loadMonths();
-    await loadPendingRequestCount();
-  })();
-
-</script>
+  <script>
+    // 旧URL（kengo0127.github.io/Murakami_farm/）→ 新URL（mfarm-mm）の同じページへ。
+    // QRコードの合言葉（?k=）などのパラメータと # もそのまま引き継ぐ
+    (function () {
+      var page = 'melon.html';
+      var url = 'https://mfarm-mm.github.io/Murakami_farm/' + page + location.search + location.hash;
+      document.getElementById('go').href = url;
+      location.replace(url);
+    })();
+  </script>
 </body>
 </html>

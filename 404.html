@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>村上農園 - 新しいアドレスに移動しました</title>
+  <meta http-equiv="refresh" content="3; url=https://mfarm-mm.github.io/Murakami_farm/">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Meiryo', sans-serif;
+      background: #f0f7f0;
+      color: #222;
+      margin: 0;
+      padding: 40px 16px;
+      text-align: center;
+    }
+    .box {
+      max-width: 440px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 20px;
+      box-shadow: 0 4px 16px rgba(0, 80, 0, 0.08);
+      line-height: 1.8;
+    }
+    h1 { font-size: 20px; color: #2e5c28; margin: 0 0 12px; }
+    p { font-size: 15px; margin: 0 0 10px; }
+    .sub { font-size: 13px; color: #666; }
+    a.btn {
+      display: inline-block;
+      margin-top: 14px;
+      background: #2e5c28;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🌿 村上農園</h1>
+    <p>このページは新しいアドレスに移動しました。<br>自動で切り替わります。</p>
+    <p class="sub">Halaman ini telah pindah ke alamat baru.<br>ទំព័រនេះបានផ្លាស់ទីទៅអាសយដ្ឋានថ្មី។</p>
+    <a class="btn" id="go" href="https://mfarm-mm.github.io/Murakami_farm/">新しいページを開く</a>
+    <p class="sub" style="margin-top:16px">ブックマークやホーム画面のアイコンは、新しいページで登録し直してください。</p>
+  </div>
+  <script>
+    // 旧URL（kengo0127.github.io/Murakami_farm/）→ 新URL（mfarm-mm）の同じページへ。
+    // QRコードの合言葉（?k=）などのパラメータと # もそのまま引き継ぐ
+    (function () {
+      var page = location.pathname.replace(/^\/Murakami_farm\/?/, '');
+      var url = 'https://mfarm-mm.github.io/Murakami_farm/' + page + location.search + location.hash;
+      document.getElementById('go').href = url;
+      location.replace(url);
+    })();
+  </script>
+</body>
+</html>
